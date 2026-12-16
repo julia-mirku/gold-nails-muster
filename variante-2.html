@@ -4658,9 +4658,10 @@ putz.onload=putz.onerror=()=>{last='';bald()};
 })();
 </script>
 <!-- Umschalter 1-2-3, nur im Entwurf -->
+<div id="v123p" style="height:70px;background:#14141a"></div>
 <style>#v123{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;gap:4px;padding:5px;border-radius:999px;background:#14141af2;box-shadow:0 0 0 1px #ffffff40,0 8px 24px #0006}
 #v123 a{display:grid;place-items:center;width:42px;height:38px;border-radius:999px;font:700 16px/1 system-ui,sans-serif;color:#fff;text-decoration:none;background:none;border:0}
-#v123 a[aria-current]{background:#fff;color:#14141a}@media(hover:hover){#v123 a:not([aria-current]):hover{background:#ffffff33}}</style>
+#v123 a[aria-current]{background:#fff;color:#14141a}@media(hover:hover){#v123 a:not([aria-current]):hover{background:#ffffff33}}@media(max-width:760px){#v123{bottom:88px!important}#v123p{height:150px!important}}</style>
 <div id="v123" role="group" aria-label="Varianten 1, 2 und 3"><a href="./">1</a><a href="variante-2.html" aria-current=page>2</a><a href="variante-3.html">3</a></div>
 <script>/* beim Wechsel bleibt der gleiche Abschnitt im Blick */
 (()=>{const S='v123:'+location.pathname.replace(/[^/]*$/,''),A=()=>[...document.querySelectorAll('section[id],main [id],footer[id]')].filter(e=>e.offsetHeight>200);
