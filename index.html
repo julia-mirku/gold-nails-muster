@@ -1508,7 +1508,7 @@ html:has(#sheet.open){overflow:hidden}
           <span class="gc-foot"><span data-en="For you">Für Sie</span><span data-en="First visit">Erster Besuch</span></span>
         </div>
       </div>
-    </div>
+    <i class="rz" aria-hidden="true"></i></div>
   </div>
 </section>
 <section class="finale grain" id="kontakt">
@@ -4806,5 +4806,12 @@ addEventListener("online",function(){/* Netz wieder da: alles Kaputte noch einma
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+.rz{display:none}
+@media(hover:hover){
+.gs-ticket:hover>.rz{display:block;position:absolute;inset:auto 0 -5px 0;height:8px;z-index:-1}
+}
+</style>
 </body>
 </html>
