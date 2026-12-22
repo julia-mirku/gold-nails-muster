@@ -1572,8 +1572,8 @@ const ICON={name:'GOLD NAILS Beauty & Spa',addr:'Herzogstraße 1, 80803 Münch
 const SAL={icon:ICON,icon2:ICON,icon3:ICON};
 let lang='de',cur='icon',selDay=new Date().getDay();
 const jetzt=()=>{try{return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Berlin'}))}catch(e){return new Date()}};
-const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['1-6','5-1','8-15','10-3','11-1'].includes((d.getMonth()+1)+'-'+d.getDate())};
-const anf=d=>['12-25','12-26','1-1','1-2'].includes((d.getMonth()+1)+'-'+d.getDate()),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
+const frei=d=>{const y=d.getFullYear(),a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114,o=new Date(y,(n/31|0)-1,n%31+1),k=Math.round((new Date(y,d.getMonth(),d.getDate())-o)/864e5);return [-2,1,39,50,60].includes(k)||['5-1','8-15','10-3','11-1'].includes((d.getMonth()+1)+'-'+d.getDate())};
+const anf=d=>['12-25','12-26','1-1',...(d.getFullYear()===2027?[]:['1-6'])].includes((d.getMonth()+1)+'-'+d.getDate()),anfTag=d=>{const n=jetzt();return anf(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))&&!!SAL[cur].hours[d]},ANF=()=>tt('Zeiten auf Anfrage','Hours on request');
 selDay=jetzt().getDay();const std=d=>{const n=jetzt();return frei(new Date(n.getFullYear(),n.getMonth(),n.getDate()+(d-n.getDay()+7)%7))?null:SAL[cur].hours[d]};
 const tt=(de,en)=>lang==='en'?en:de;
 function stat(s){const n=jetzt(),h=frei(n)?null:SAL[s].hours[n.getDay()],t=n.getHours()+n.getMinutes()/60;
